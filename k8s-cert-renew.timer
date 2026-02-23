@@ -1,0 +1,12 @@
+[Unit]
+Description=Kubernetes Certificate Renewal Timer
+Requires=k8s-cert-renew.service
+
+[Timer]
+# Run on the 1st of every month at 03:00
+OnCalendar=*-*-01 03:00:00
+Persistent=true
+Unit=k8s-cert-renew.service
+
+[Install]
+WantedBy=timers.target

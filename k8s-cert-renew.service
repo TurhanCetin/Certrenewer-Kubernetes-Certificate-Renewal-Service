@@ -1,0 +1,16 @@
+[Unit]
+Description=Kubernetes Certificate Renewal Service
+Documentation=https://github.com/kubernetes/kubeadm
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/k8s-cert-renew.sh
+User=root
+Group=root
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=k8s-cert-renewal
+
+[Install]
+WantedBy=multi-user.target
