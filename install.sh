@@ -89,12 +89,24 @@ systemctl start k8s-cert-renew.timer
 # 4. Send Success Notification (Telegram)
 if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
     log_info "Sending installation success notification to Telegram..."
-    TEXT="✅ *Certificate Renewer Installed*%0A🏢 Company: $COMPANY%0A🖥️ Cluster: $CLUSTER%0A🚀 Setup Complete!"
+    TEXT="✅ <b>Certificate Renewer Installed</b>
+🏢 Company: $COMPANY
+🖥️ Cluster: $CLUSTER
+🚀 Setup Complete!"
     
-    curl -s -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
-        -d chat_id="$TELEGRAM_CHAT_ID" \
-        -d text="$TEXT" \
-        -d parse_mode="Markdown" > /dev/null || log_warn "Failed to send Telegram notification"
+    response=$(curl -sS -w "\nHTTP_CODE:%{http_code}" -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" \
+        -d "chat_id=$TELEGRAM_CHAT_ID" \
+        --data-urlencode "text=$TEXT" \
+        -d "parse_mode=HTML" 2>&1) || true
+        
+    http_code=$(echo "$response" | grep "HTTP_CODE" | cut -d: -f2 || echo "000")
+    
+    if [ "$http_code" == "200" ]; then
+        log_info "✅ Telegram notification sent successfully!"
+    else
+        log_warn "Failed to send Telegram notification!"
+        log_warn "Telegram API Response: $response"
+    fi
 fi
 
 log_info "✅ Installation Complete!"
