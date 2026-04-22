@@ -68,15 +68,13 @@ check_expiration() {
     log "$expiration"
     
     # Check if any cert expires in <60 days
-    # Temporarily disabled logic:
-    # if echo "$expiration" | grep -E "<60d|<[0-5][0-9]d|<[0-9]d" > /dev/null; then
-    #     return 0 # Needs renewal
-    # else
-    #     return 1 # No renewal needed
-    # fi
-    
-    # Always renew for now
-    return 0 
+    if echo "$expiration" | grep -E "<60d|<[0-5][0-9]d|<[0-9]d" > /dev/null; then
+        log "⚠️  Certificates expiring in <60 days found."
+        return 0 # Needs renewal
+    else
+        log "✅ All certificates are valid for >60 days."
+        return 1 # No renewal needed
+    fi
 }
 
 renew_certificates() {
