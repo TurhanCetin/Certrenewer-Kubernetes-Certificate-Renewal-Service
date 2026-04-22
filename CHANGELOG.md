@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Re-enabled the 60-day threshold logic for certificate expiration checking.
 - Improved logging for force renewals to make it explicit when expiration dates are ignored.
+- Made all shell scripts (`.sh`) executable by default upon repository clone.
 
 ## [1.0.0] - 2026-02-23
 
