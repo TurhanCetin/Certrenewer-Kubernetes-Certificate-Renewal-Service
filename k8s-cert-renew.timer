@@ -3,8 +3,8 @@ Description=Kubernetes Certificate Renewal Timer
 Requires=k8s-cert-renew.service
 
 [Timer]
-# Ekimin 29'unda çalışır.
-OnCalendar=*-10-29 03:00:00
+# Her ayın 1'inde saat 03:00'da çalışır.
+OnCalendar=*-*-01 03:00:00
 Persistent=true
 Unit=k8s-cert-renew.service
 
