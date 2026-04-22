@@ -61,8 +61,7 @@ sudo /usr/local/bin/k8s-cert-renew.sh
 ```
 
 ### 2️⃣ Forced Renewal
-
-Ignores the remaining duration. Regardless of how many days the current certificates have left, it deletes them and applies the `kubeadm certs renew all` command from scratch for another 1 year.
+Ignores the remaining duration. Regardless of how many days the current certificates have left, it deletes them and applies the `kubeadm certs renew all` command from scratch for another 1 year. It will also log a explicit warning that the expiration date is being bypassed.
 
 ```bash
 sudo /usr/local/bin/k8s-cert-renew.sh --force
